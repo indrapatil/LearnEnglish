@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn English with Ragini</title>
+    <meta name="description" content="A personalized interactive English learning app for Ragini. Dark mode, Marathi translations, and dynamic session-based updates.">
+
+    <!-- Google Fonts: Outfit and Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- LineAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+
+    <style>
+/* ============================================================
+   DARK PREMIUM THEME
+   ============================================================ */
+:root {
+  --bg-main:       #0D0F1A;
+  --bg-card:       #161928;
+  --border:        rgba(255,255,255,0.07);
+  --violet:        #8B5CF6;
+  --violet-light:  #A78BFA;
+  --pink:          #EC4899;
+  --pink-light:    #F472B6;
+  --cyan:          #06B6D4;
+  --emerald:       #10B981;
+  --amber:         #F59E0B;
+  --red:           #EF4444;
+  --text-main:     #F1F5F9;
+  --text-sub:      #94A3B8;
+  --text-muted:    #475569;
+  --grad-hero:     linear-gradient(135deg, #8B5CF6, #EC4899);
+  --grad-card:     linear-gradient(145deg, #161928, #1a1f35);
+  --r-md:16px; --r-lg:24px; --r-xl:32px; --r-pill:999px;
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.45);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg-main);color:var(--text-main);
+  font-family:'Nunito',sans-serif;display:flex;
+  justify-content:center;min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif;}
+.app-container{
+  width:100%;max-width:480px;min-height:100vh;
+  background:var(--bg-main);position:relative;
+  padding-bottom:90px;
+}
+
+/* HEADER */
+.header{
+  background:rgba(13,15,26,0.92);backdrop-filter:blur(20px);
+  padding:14px 20px;display:flex;justify-content:space-between;
+  align-items:center;position:sticky;top:0;z-index:40;
+  border-bottom:1px solid var(--border);
+}
+.header-brand{display:flex;align-items:center;gap:10px;}
+.header-logo-box{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--grad-hero);display:flex;align-items:center;
+  justify-content:center;box-shadow:0 0 14px rgba(139,92,246,0.4);
+  font-size:1.3rem;flex-shrink:0;
+}
+.header-brand-text h2{
+  font-size:1rem;font-weight:900;
+  background:var(--grad-hero);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;
+}
+.header-brand-text span{font-size:0.72rem;color:var(--text-sub);font-weight:600;}
+.streak-badge{
+  background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);
+  padding:6px 14px;border-radius:var(--r-pill);
+  font-weight:800;color:var(--amber);font-size:0.92rem;
+}
+
+/* HERO BANNER */
+.hero-banner{
+  margin:18px 16px;background:var(--grad-hero);border-radius:var(--r-xl);
+  padding:26px 22px;position:relative;overflow:hidden;
+}
+.hero-content{position:relative;z-index:2;}
+.hero-content h1{font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:5px;}
+.hero-content p{color:rgba(255,255,255,0.85);font-size:0.9rem;margin-bottom:12px;}
+.hero-stats{display:flex;gap:10px;}
+.hero-stat{background:rgba(255,255,255,0.15);border-radius:12px;padding:8px 14px;text-align:center;}
+.h-num{display:block;font-weight:900;font-size:1.1rem;color:#fff;}
+.h-lbl{font-size:0.65rem;color:rgba(255,255,255,0.7);font-weight:700;text-transform:uppercase;}
+
+/* FEED CARDS */
+.section-label{
+  font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--text-sub);padding:0 16px;margin:4px 0 10px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.feed-card{
+  background:var(--grad-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:20px;margin:0 16px 14px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow-card);
+  animation:slideUp .35s ease both;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* TYPE ACCENTS */
+.type-vocabulary{border-top:2px solid var(--violet);}
+.type-grammar   {border-top:2px solid var(--pink);}
+.type-scenario  {border-top:2px solid var(--emerald);}
+.type-quiz      {border-top:2px solid var(--amber);}
+.type-phrase    {border-top:2px solid var(--cyan);}
+
+/* TYPE BADGE */
+.type-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;
+  border-radius:var(--r-pill);font-size:0.65rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;
+}
+.badge-vocabulary{background:rgba(139,92,246,.15);color:var(--violet-light);border:1px solid rgba(139,92,246,.25);}
+.badge-grammar   {background:rgba(236,72,153,.15);color:var(--pink-light);  border:1px solid rgba(236,72,153,.25);}
+.badge-scenario  {background:rgba(16,185,129,.15); color:#34D399;            border:1px solid rgba(16,185,129,.25);}
+.badge-quiz      {background:rgba(245,158,11,.15); color:#FCD34D;            border:1px solid rgba(245,158,11,.25);}
+.badge-phrase    {background:rgba(6,182,212,.15);  color:#67E8F9;            border:1px solid rgba(6,182,212,.25);}
+
+/* TRANSLATE BTN */
+.translate-btn{
+  position:absolute;top:16px;right:16px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  padding:5px 11px;border-radius:var(--r-pill);font-size:0.72rem;
+  font-weight:700;color:var(--violet-light);cursor:pointer;
+  display:flex;align-items:center;gap:4px;
+}
+
+/* CARD INNER */
+.card-title{font-size:2rem;font-weight:900;line-height:1.1;margin:8px 0 4px;}
+.card-subtitle{font-size:0.92rem;color:var(--text-sub);margin-bottom:14px;}
+.card-example{
+  background:rgba(255,255,255,.04);border-left:3px solid var(--violet);
+  border-radius:0 var(--r-md) var(--r-md) 0;padding:12px 14px;
+}
+.card-example p{font-style:italic;font-size:0.92rem;color:var(--text-main);line-height:1.5;}
+.marathi-reveal{
+  margin-top:10px;background:rgba(139,92,246,.08);
+  border:1px solid rgba(139,92,246,.2);border-radius:var(--r-md);
+  padding:11px 13px;animation:fadeIn .25s ease;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.marathi-lbl{font-size:0.65rem;font-weight:800;text-transform:uppercase;color:var(--violet-light);margin-bottom:3px;}
+
+/* GRAMMAR/QUIZ OPTIONS */
+.grammar-ex{background:rgba(255,255,255,.04);padding:11px;border-radius:var(--r-md);margin-bottom:8px;}
+.opt-btn{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  padding:12px 15px;border-radius:var(--r-md);margin-bottom:8px;
+  font-size:0.9rem;font-weight:700;text-align:left;color:var(--text-main);
+  cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .2s;
+}
+.opt-btn:hover:not(:disabled){background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.3);}
+.oi{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;flex-shrink:0;}
+.opt-btn.correct{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#34D399;}
+.opt-btn.correct .oi{background:var(--emerald);color:#fff;}
+.opt-btn.incorrect{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#F87171;}
+.opt-btn.incorrect .oi{background:var(--red);color:#fff;}
+
+/* DIALOGUE */
+.d-bubble{padding:10px 12px;border-radius:var(--r-md);margin-bottom:8px;}
+.d-other{background:rgba(255,255,255,.04);border-radius:var(--r-md) var(--r-md) var(--r-md) 4px;}
+.d-ragini{background:rgba(139,92,246,.1);border-radius:var(--r-md) var(--r-md) 4px var(--r-md);}
+.d-name{font-size:0.65rem;font-weight:800;text-transform:uppercase;color:var(--text-sub);margin-bottom:2px;}
+.d-ragini .d-name{color:var(--violet-light);}
+.d-text{font-size:0.9rem;font-weight:700;color:var(--text-main);}
+
+/* FOOTER */
+.bottom-nav{
+  position:fixed;bottom:0;width:100%;max-width:480px;
+  background:rgba(13,15,26,.93);backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,255,255,.07);
+  display:flex;justify-content:space-around;padding:12px 0 22px;z-index:50;
+}
+.nav-item{color:var(--text-muted);text-align:center;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.nav-item i{font-size:1.5rem;}
+.nav-item span{font-size:0.7rem;font-weight:800;}
+.nav-item.active{color:var(--violet-light);}
+.result-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;padding:40px 24px;text-align:center;}
+.result-score{font-size:3.5rem;font-weight:900;background:var(--grad-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+/* GRAMMAR TABLE AND WORDS */
+.grammar-table { width:100%; border-collapse:collapse; margin-top:16px; border-radius:var(--r-md); overflow:hidden; border:1px solid var(--border); }
+.grammar-table th, .grammar-table td { padding:14px; text-align:left; border-bottom:1px solid var(--border); font-size:0.9rem; line-height: 1.4; }
+.grammar-table th { background:rgba(255,255,255,0.05); font-weight:800; color:var(--violet-light); }
+.grammar-table tr:last-child td { border-bottom:none; }
+.grammar-table td { background:rgba(255,255,255,0.02); }
+.pg-controls { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:rgba(13,15,26,0.9); border-top:1px solid var(--border); position:fixed; bottom:68px; left:0; width:100%; z-index:30; }
+.pg-btn { background:var(--grad-hero); border:none; padding:8px 16px; border-radius:var(--r-pill); color:#fff; font-weight:800; font-size:0.85rem; cursor:pointer; display:flex; align-items:center; gap:4px; }
+.pg-btn:disabled { opacity:0.5; filter:grayscale(1); cursor:not-allowed; }
+.pg-info { font-size:0.8rem; font-weight:700; color:var(--text-sub); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script src="data.js"></script>
+    <script>
+/* DATA POOL loaded via data.js */
+/* VANILLA JS ENGINE */
+const data = window.lessonData;
+const exams = window.testPapers;
+const root = document.getElementById('root');
+let streak = parseInt(localStorage.getItem('r_streak')||'0');
+function addXP(){ streak++; localStorage.setItem('r_streak',streak); document.querySelectorAll('.xp').forEach(e=>e.textContent='🔥 '+streak); }
+function shuffle(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; }
+function getBottomNav(active){
+  return `<div class="bottom-nav">
+    <div class="nav-item ${active==='feed'?'active':''}" onclick="renderFeed()"><i class="las la-layer-group"></i><span>Feed</span></div>
+    <div class="nav-item ${active==='exams'?'active':''}" onclick="renderExams()"><i class="las la-pen-nib"></i><span>Tests</span></div>
+    <div class="nav-item ${active==='grammar'?'active':''}" onclick="renderGrammar()"><i class="las la-book"></i><span>Grammar</span></div>
+    <div class="nav-item ${active==='words'?'active':''}" onclick="renderWords()"><i class="las la-spell-check"></i><span>Words</span></div>
+  </div></div>`;
+}
+
+function renderFeed(){
+  const feed = shuffle(data).slice(0,8);
+  let html = `
+  <div class="app-container">
+    <div class="header">
+      <div class="header-brand">
+        <div class="header-logo-box">🎓</div>
+        <div class="header-brand-text"><h2>Learn English</h2><span>with Ragini 🌸</span></div>
+      </div>
+      <div class="streak-badge xp">🔥 ${streak}</div>
+    </div>
+    <div class="hero-banner"><div class="hero-content">
+      <h1>नमस्ते, Ragini! 🌺</h1>
+      <p>Every refresh gives you 8 new lessons.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="h-num xp">🔥 ${streak}</span><span class="h-lbl">XP Points</span></div>
+        <div class="hero-stat"><span class="h-num">🚀 105</span><span class="h-lbl">Lessons</span></div>
+      </div>
+    </div></div>
+    <p class="section-label">Latest for you</p>`;
+
+  feed.forEach((item,idx)=>{
+    const delay = idx*60;
+    html += `<div class="feed-card type-${item.type}" style="animation-delay:${delay}ms;animation-fill-mode:both">
+      <span class="type-badge badge-${item.type}">${item.type}</span>
+      <button class="translate-btn" onclick="toggleMar(this)"><i class="las la-language"></i>मराठी</button>`;
+
+    if(item.type==='vocabulary'){
+      html += `<h1 class="card-title">${item.word}</h1>
+        <p class="card-subtitle">${item.meaning.split('(')[0]}</p>
+        <div class="card-example"><p>"${item.example}"</p>
+        <div class="marathi-reveal mar-hidden" style="display:none"><p>"${item.marathiExample}"</p></div></div>`;
+    } else if(item.type==='grammar'){
+      html += `<h2 style="font-size:1.3rem;margin:10px 0">${item.title}</h2>
+        <p style="color:var(--text-sub);font-size:.85rem;margin-bottom:12px">${item.content}</p>`;
+      item.examples.forEach(ex=>{
+        html += `<div class="grammar-ex"><strong>${ex.eng}</strong><div class="mar-hidden" style="display:none">${ex.mar}</div></div>`;
+      });
+    } else if(item.type==='scenario'){
+      html += `<h2 style="font-size:1.3rem;margin:10px 0">${item.title}</h2>`;
+      item.dialogues.forEach(d=>{
+        const cls = d.speaker.toLowerCase()==='ragini'?'ragini':'other';
+        html += `<div class="d-bubble d-${cls}"><div class="d-name">${d.speaker}</div><div class="d-text">${d.eng}</div><div class="mar-hidden" style="display:none">${d.mar}</div></div>`;
+      });
+    } else if(item.type==='phrase'){
+      html += `<h2 style="line-height:1.2;text-align:center;margin:10px 0">${item.phrase}</h2>
+        <p style="text-align:center;color:var(--text-sub);font-size:.9rem">${item.meaning.split('(')[0]}</p>
+        <div class="card-example" style="margin-top:10px"><p>"${item.example}"</p>
+        <div class="marathi-reveal mar-hidden" style="display:none"><p>"${item.marathiExample}"</p></div></div>`;
+    } else if(item.type==='quiz'){
+      html += `<p style="font-weight:700;margin:10px 0">${item.question}</p>`;
+      item.options.forEach((o,i)=>{
+        html += `<button class="opt-btn" data-ans="${item.answerIndex}" data-idx="${i}" onclick="pickQuiz(this)"><span class="oi">${i+1}</span>${o}</button>`;
+      });
+      html += `<div class="marathi-reveal mar-hidden" style="display:none"><p>${item.explanation}</p></div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += getBottomNav('feed');
+  root.innerHTML = html;
+}
+
+function toggleMar(btn){
+  const card = btn.closest('.feed-card');
+  const els = card.querySelectorAll('.mar-hidden');
+  const showing = els[0] && els[0].style.display!=='none';
+  els.forEach(e=> e.style.display = showing?'none':'block');
+  btn.innerHTML = showing?'<i class="las la-language"></i>मराठी':'<i class="las la-language"></i>Hide';
+}
+
+function pickQuiz(btn){
+  const card = btn.closest('.feed-card');
+  if(card.dataset.done) return;
+  card.dataset.done='1';
+  const ans = parseInt(btn.dataset.ans);
+  const idx = parseInt(btn.dataset.idx);
+  const btns = card.querySelectorAll('.opt-btn');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===ans) b.classList.add('correct');
+    else if(i===idx) b.classList.add('incorrect');
+  });
+  card.querySelector('.mar-hidden').style.display='block';
+  if(idx===ans){ try{confetti({particleCount:100,spread:70,origin:{y:.65}});}catch(e){} addXP(); }
+}
+
+function renderExams(){
+  let html = `<div class="app-container"><div class="header">
+    <div class="header-brand"><div class="header-logo-box">🎓</div>
+    <div class="header-brand-text"><h2>Learn English</h2><span>with Ragini 🌸</span></div></div>
+    <div class="streak-badge xp">🔥 ${streak}</div></div>
+    <div style="padding:20px"><h1>Quiz Base 🎯</h1>`;
+  exams.forEach((ex,i)=>{
+    html += `<div class="feed-card" style="cursor:pointer" onclick="startExam(${i})"><h3>${ex.title}</h3><p>${ex.questions.length} Questions</p></div>`;
+  });
+  html += `</div>` + getBottomNav('exams');
+  root.innerHTML = html;
+}
+
+let examState = {};
+function startExam(i){ examState={exam:exams[i],idx:0,score:0, answers:[]}; showQ(); }
+function showQ(){
+  const {exam,idx}=examState;
+  const q=exam.questions[idx];
+  let html = `<div class="app-container"><div style="padding:20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+    <p style="color:var(--text-sub);margin-bottom:8px">Q ${idx+1}/${exam.questions.length}</p>
+    <h2 style="margin-bottom:20px">${q.q}</h2>`;
+  q.options.forEach((o,i)=>{
+    html += `<button class="opt-btn" onclick="examPick(${i},${q.answerIndex})"><span class="oi">${i+1}</span>${o}</button>`;
+  });
+  html += `<button class="opt-btn" style="margin-top:20px;border-color:var(--red);color:var(--red)" onclick="renderExams()">✕ Exit</button>`;
+  html += `</div></div>`;
+  root.innerHTML = html;
+}
+function examPick(i,ans){
+  examState.answers.push(i);
+  if(i===ans) examState.score++;
+  examState.idx++;
+  if(examState.idx<examState.exam.questions.length){ showQ(); }
+  else {
+    const pct=Math.round((examState.score/examState.exam.questions.length)*100);
+    if(pct>=75) try{confetti({particleCount:200,spread:100});}catch(e){}
+    
+    let summaryHtml = `<div style="text-align:left; width:100%; margin-top:30px; margin-bottom:20px;">
+      <h2 style="font-size:1.5rem; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:10px;">Quiz Summary</h2>`;
+    
+    examState.exam.questions.forEach((q, idx) => {
+      const userAnswer = examState.answers[idx];
+      const isCorrect = userAnswer === q.answerIndex;
+      const bg = isCorrect ? 'rgba(16,185,129,.15)' : 'rgba(239,68,68,.1)';
+      const border = isCorrect ? 'rgba(16,185,129,.4)' : 'rgba(239,68,68,.3)';
+      const color = isCorrect ? '#34D399' : '#F87171';
+      
+      summaryHtml += `<div style="background:${bg}; border:1px solid ${border}; padding:14px; border-radius:var(--r-md); margin-bottom:12px;">
+        <p style="font-weight:700; margin-bottom:8px; display:flex; gap:8px;"><span>${idx + 1}.</span> <span>${q.q}</span></p>
+        <p style="font-size:0.9rem; margin-bottom:4px; color:${color}"><strong>Your Answer:</strong> ${q.options[userAnswer]}</p>
+        ${!isCorrect ? `<p style="font-size:0.9rem; color:#34D399;"><strong>Correct Answer:</strong> ${q.options[q.answerIndex]}</p>` : ''}
+      </div>`;
+    });
+    
+    summaryHtml += `</div>`;
+    
+    root.innerHTML=`<div class="app-container" style="padding-bottom:100px; min-height:100vh;"><div class="result-screen" style="justify-content:flex-start; padding-top:40px;">
+      <h1>Results</h1><div class="result-score">${pct}%</div>
+      <p style="margin:20px 0;color:var(--text-sub)">${pct>=75?'Amazing work! 🎉':'Keep practicing! 💪'}</p>
+      ${summaryHtml}
+      <button class="opt-btn" style="max-width:200px; margin-top:10px;" onclick="renderExams()">Back to Tests</button>
+    </div></div>`;
+  }
+}
+
+function renderGrammar(){
+  window.currentView = 'grammar';
+  let html = `<div class="app-container"><div class="header">
+    <div class="header-brand"><div class="header-logo-box">🎓</div>
+    <div class="header-brand-text"><h2>Learn English</h2><span>with Ragini 🌸</span></div></div>
+    <div class="streak-badge xp">🔥 ${streak}</div></div>
+    <div style="padding:20px 16px 110px 16px">
+      <h1>Tenses Cheat Sheet 📖</h1>
+      <p style="color:var(--text-sub); margin-bottom: 15px;">A quick reference guide for English Tenses.</p>
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Tense & Formula</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>`;
+  
+  window.grammarTenses.forEach((t, i) => {
+    // Add thick border exactly when switching between Present, Past, and Future
+    let extraStyle = (i === 4 || i === 8) ? "border-top: 4px solid var(--violet-light);" : "";
+    
+    html += `<tr style="${extraStyle}">
+      <td>
+        <div style="color:var(--text-main);font-weight:700;margin-bottom:6px">${t.t}</div>
+        <div style="color:var(--violet-light);font-size:0.75rem">${t.f}</div>
+      </td>
+      <td>
+        <div style="color:var(--text-main);margin-bottom:6px;font-style:italic">"${t.e_en}"</div>
+        <div style="color:var(--text-sub);font-size:0.8rem">${t.e_mr}</div>
+      </td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div>` + getBottomNav('grammar');
+  root.innerHTML = html;
+}
+
+let wordsPage = parseInt(localStorage.getItem('ragini_words_page') || '0');
+function renderWords(){
+  window.currentView = 'words';
+  // Attempt dynamic sizing; roughly ~70px per word item, leaving ~250px for header/nav/padding/pagination
+  const safeHeight = window.innerHeight - 250;
+  let limit = Math.floor(safeHeight / 70);
+  if (limit < 5) limit = 5; // minimum 5 per page
+  
+  const total = window.dailyWords.length;
+  const maxPage = Math.ceil(total / limit) - 1;
+  // bounds check
+  if (wordsPage > maxPage) wordsPage = maxPage;
+  if (wordsPage < 0) wordsPage = 0;
+  
+  // Update storage
+  localStorage.setItem('ragini_words_page', wordsPage);
+
+  const start = wordsPage * limit;
+  const end = Math.min(start + limit, total);
+  const slice = window.dailyWords.slice(start, end);
+
+  let html = `<div class="app-container"><div class="header">
+    <div class="header-brand"><div class="header-logo-box">🎓</div>
+    <div class="header-brand-text"><h2>Learn English</h2><span>with Ragini 🌸</span></div></div>
+    <div class="streak-badge xp">🔥 ${streak}</div></div>
+    <div style="padding:20px 16px 150px 16px">
+      <h1 style="margin-bottom:4px">Daily Words 📝</h1>
+      <p style="color:var(--text-sub); margin-bottom: 20px;">Master these highly used words every day.</p>
+  `;
+
+  slice.forEach(w => {
+    html += `<div class="feed-card" style="margin:0 0 10px 0; padding:16px;">
+      <h3 style="font-size:1.4rem; color:var(--text-main); margin-bottom:4px;">${w.eng}</h3>
+      <p style="color:var(--violet-light); font-weight:700;">${w.mar}</p>
+    </div>`;
+  });
+
+  html += `</div>
+    <div class="pg-controls">
+      <button class="pg-btn" onclick="wordsPage--; renderWords();" ${wordsPage === 0 ? 'disabled' : ''}><i class="las la-arrow-left"></i> Prev</button>
+      <span class="pg-info">
+        Page <input type="number" id="pg-input" value="${wordsPage + 1}" min="1" max="${maxPage + 1}" 
+          style="width:50px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px; padding:2px; text-align:center;" 
+          onchange="let v=parseInt(this.value); if(!isNaN(v) && v>0 && v<=${maxPage + 1}){ wordsPage=v-1; renderWords(); } else { this.value = wordsPage + 1; }"> of ${maxPage + 1}
+      </span>
+      <button class="pg-btn" onclick="wordsPage++; renderWords();" ${wordsPage === maxPage ? 'disabled' : ''}>Next <i class="las la-arrow-right"></i></button>
+    </div>
+  ` + getBottomNav('words');
+  
+  root.innerHTML = html;
+}
+
+window.addEventListener('resize', () => {
+  if (window.currentView === 'words') {
+    renderWords();
+  }
+});
+
+renderFeed();
+    </script>
+</body>
+</html>
